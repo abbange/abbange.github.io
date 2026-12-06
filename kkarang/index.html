@@ -279,7 +279,7 @@ $('#f-login').addEventListener('submit', async (e) => {
 $('#b-signup').addEventListener('click', async () => {
   const email = $('#l-email').value.trim(), password = $('#l-pw').value;
   if (!email || password.length < 6) return toast('이메일과 6자 이상 비밀번호를 넣어 주세요');
-  const { data, error } = await sb.auth.signUp({ email, password });
+  const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + location.pathname } });
   if (error) return toast('계정을 만들지 못했어요: ' + error.message);
   if (data.session) boot(); else toast('메일함에서 확인 링크를 누른 뒤 들어가기를 눌러 주세요', 5000);
 });
